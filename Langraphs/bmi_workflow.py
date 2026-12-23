@@ -50,3 +50,12 @@ graph.add_edge("label_bmi", END)
 
 # Step 4: Compile the Graph
 workflow = graph.compile()
+
+# Step 5: Execute (Invoke) the Graph
+initial_state = {
+    "weight_kg": 70,
+    "height_m": 1.75,
+}
+
+final_state = workflow.invoke(initial_state)
+print(final_state)
