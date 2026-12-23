@@ -1,4 +1,5 @@
 from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
 
 
 # Step 1: Define the State
@@ -33,3 +34,16 @@ def label_bmi(state: BMIState) -> BMIState:
         state["category"] = "Obese"
 
     return state
+
+
+# Step 3: Build the Graph (add nodes and edges)
+graph = StateGraph(BMIState)
+
+# Add nodes
+graph.add_node("calculate_bmi", calculate_bmi)
+graph.add_node("label_bmi", label_bmi)
+
+# Add edges
+graph.add_edge(START, "calculate_bmi")
+graph.add_edge("calculate_bmi", "label_bmi")
+graph.add_edge("label_bmi", END)
