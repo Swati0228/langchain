@@ -47,3 +47,6 @@ graph.add_node("label_bmi", label_bmi)
 graph.add_edge(START, "calculate_bmi")
 graph.add_edge("calculate_bmi", "label_bmi")
 graph.add_edge("label_bmi", END)
+
+# Step 4: Compile the Graph
+workflow = graph.compile()
