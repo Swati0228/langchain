@@ -45,3 +45,16 @@ def create_blog(state: BlogState) -> BlogState:
     state["content"] = content
 
     return state
+
+
+# Step 3: Build the Graph (add nodes and edges)
+graph = StateGraph(BlogState)
+
+# Add nodes
+graph.add_node("create_outline", create_outline)
+graph.add_node("create_blog", create_blog)
+
+# Add edges
+graph.add_edge(START, "create_outline")
+graph.add_edge("create_outline", "create_blog")
+graph.add_edge("create_blog", END)
