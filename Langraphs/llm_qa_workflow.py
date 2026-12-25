@@ -14,3 +14,20 @@ model = ChatOpenAI(model="gpt-4o-mini")
 class LLMState(TypedDict):
     question: str
     answer: str
+
+
+# Step 2: Define the Node Function
+def llm_qa(state: LLMState) -> LLMState:
+    # Extract the question from state
+    question = state["question"]
+
+    # Form a prompt
+    prompt = f"Answer the following question clearly and concisely:\n{question}"
+
+    # Call the LLM
+    answer = model.invoke(prompt).content
+
+    # Update the answer in state
+    state["answer"] = answer
+
+    return state
