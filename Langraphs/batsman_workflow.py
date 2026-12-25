@@ -13,3 +13,29 @@ class BatsmanState(TypedDict):
     bpb: float
     boundary_percent: float
     summary: str
+
+
+# Step 2: Define the Node Functions
+def calculate_sr(state: BatsmanState) -> dict:
+    sr = round((state["runs"] / state["balls"]) * 100, 2)
+    return {"sr": sr}
+
+
+def calculate_bpb(state: BatsmanState) -> dict:
+    bpb = round(state["balls"] / (state["fours"] + state["sixes"]), 2)
+    return {"bpb": bpb}
+
+
+def calculate_boundary_percent(state: BatsmanState) -> dict:
+    boundary_runs = (state["fours"] * 4) + (state["sixes"] * 6)
+    boundary_percent = round((boundary_runs / state["runs"]) * 100, 2)
+    return {"boundary_percent": boundary_percent}
+
+
+def summary(state: BatsmanState) -> dict:
+    summary_text = f"""
+Strike Rate - {state["sr"]}
+Balls per boundary - {state["bpb"]}
+Boundary percent - {state["boundary_percent"]}%
+""".strip()
+    return {"summary": summary_text}
