@@ -62,3 +62,20 @@ graph.add_edge("calculate_boundary_percent", "summary")
 
 # Final edge to END
 graph.add_edge("summary", END)
+
+# Step 4: Compile the Graph
+workflow = graph.compile()
+
+# Step 5: Execute (Invoke) the Graph
+initial_state = {
+    "runs": 100,
+    "balls": 50,
+    "fours": 6,
+    "sixes": 4,
+}
+
+final_state = workflow.invoke(initial_state)
+
+print(final_state)
+print("\n=== SUMMARY ===")
+print(final_state["summary"])
