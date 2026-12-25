@@ -61,3 +61,16 @@ graph.add_edge("create_blog", END)
 
 # Step 4: Compile the Graph
 workflow = graph.compile()
+
+# Step 5: Execute (Invoke) the Graph
+initial_state = {
+    "title": "Rise of AI in India",
+}
+
+final_state = workflow.invoke(initial_state)
+
+print("=== OUTLINE ===")
+print(final_state["outline"])
+
+print("\n=== BLOG CONTENT ===")
+print(final_state["content"])
