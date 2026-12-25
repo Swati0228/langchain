@@ -39,3 +39,26 @@ Balls per boundary - {state["bpb"]}
 Boundary percent - {state["boundary_percent"]}%
 """.strip()
     return {"summary": summary_text}
+
+
+# Step 3: Build the Graph (add nodes and parallel edges)
+graph = StateGraph(BatsmanState)
+
+# Add nodes
+graph.add_node("calculate_sr", calculate_sr)
+graph.add_node("calculate_bpb", calculate_bpb)
+graph.add_node("calculate_boundary_percent", calculate_boundary_percent)
+graph.add_node("summary", summary)
+
+# Add parallel edges (fan-out from START)
+graph.add_edge(START, "calculate_sr")
+graph.add_edge(START, "calculate_bpb")
+graph.add_edge(START, "calculate_boundary_percent")
+
+# Merge edges (fan-in to summary)
+graph.add_edge("calculate_sr", "summary")
+graph.add_edge("calculate_bpb", "summary")
+graph.add_edge("calculate_boundary_percent", "summary")
+
+# Final edge to END
+graph.add_edge("summary", END)
