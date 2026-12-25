@@ -53,7 +53,7 @@ workflow = graph.compile()
 
 # Step 5: Execute (Invoke) the Graph
 initial_state = {
-    "weight_kg": 70,
+    "weight_kg": 90,
     "height_m": 1.75,
 }
 
