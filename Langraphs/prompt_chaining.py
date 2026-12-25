@@ -58,3 +58,6 @@ graph.add_node("create_blog", create_blog)
 graph.add_edge(START, "create_outline")
 graph.add_edge("create_outline", "create_blog")
 graph.add_edge("create_blog", END)
+
+# Step 4: Compile the Graph
+workflow = graph.compile()
