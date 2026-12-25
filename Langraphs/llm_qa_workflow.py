@@ -31,3 +31,14 @@ def llm_qa(state: LLMState) -> LLMState:
     state["answer"] = answer
 
     return state
+
+
+# Step 3: Build the Graph (add nodes and edges)
+graph = StateGraph(LLMState)
+
+# Add node
+graph.add_node("llm_qa", llm_qa)
+
+# Add edges
+graph.add_edge(START, "llm_qa")
+graph.add_edge("llm_qa", END)
