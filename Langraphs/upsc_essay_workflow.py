@@ -109,3 +109,6 @@ graph.add_edge("evaluate_thought", "final_evaluation")
 
 # Final edge to END
 graph.add_edge("final_evaluation", END)
+
+# Step 4: Compile the Graph
+workflow = graph.compile()
