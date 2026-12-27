@@ -112,3 +112,42 @@ graph.add_edge("final_evaluation", END)
 
 # Step 4: Compile the Graph
 workflow = graph.compile()
+
+# Step 5: Execute (Invoke) the Graph
+essay = """
+India in the Age of AI
+
+As the world enters a transformative era defined by artificial intelligence (AI),
+India stands at a critical juncture — one where it can either emerge as a global
+leader in AI innovation or risk falling behind in the technology race.
+
+India's strongest asset is its vast pool of engineering and STEM talent, combined
+with a thriving digital public infrastructure such as UPI and Aadhaar. These
+foundations give India a unique opportunity to deploy AI at population scale
+across healthcare, agriculture, education, and governance.
+
+However, significant challenges remain. Computing infrastructure, access to
+high-quality datasets in regional languages, and reskilling the workforce for
+automation-driven disruption require urgent policy focus. Investments under
+initiatives like the IndiaAI Mission are encouraging, but sustained collaboration
+between government, academia, and private industry will be essential.
+
+In conclusion, India's success in the age of AI will depend not only on building
+cutting-edge models, but on ensuring ethical, inclusive, and human-centric
+adoption that empowers every citizen.
+""".strip()
+
+initial_state = {
+    "essay": essay,
+}
+
+final_state = workflow.invoke(initial_state)
+
+print("=== INDIVIDUAL SCORES ===")
+print(final_state["individual_scores"])
+
+print("\n=== AVERAGE SCORE ===")
+print(final_state["avg_score"])
+
+print("\n=== OVERALL FEEDBACK ===")
+print(final_state["overall_feedback"])
