@@ -30,3 +30,59 @@ class UPSCState(TypedDict):
     overall_feedback: str
     individual_scores: Annotated[list[int], operator.add]
     avg_score: float
+
+
+# Step 2: Define the Node Functions
+def evaluate_language(state: UPSCState) -> dict:
+    prompt = (
+        f"Evaluate the language quality of the following essay and provide "
+        f"feedback and assign a score out of 10:\n\n{state['essay']}"
+    )
+    output = structured_model.invoke(prompt)
+    return {
+        "language_feedback": output.feedback,
+        "individual_scores": [output.score],
+    }
+
+
+def evaluate_analysis(state: UPSCState) -> dict:
+    prompt = (
+        f"Evaluate the depth of analysis of the following essay and provide "
+        f"feedback and assign a score out of 10:\n\n{state['essay']}"
+    )
+    output = structured_model.invoke(prompt)
+    return {
+        "analysis_feedback": output.feedback,
+        "individual_scores": [output.score],
+    }
+
+
+def evaluate_thought(state: UPSCState) -> dict:
+    prompt = (
+        f"Evaluate the clarity of thought of the following essay and provide "
+        f"feedback and assign a score out of 10:\n\n{state['essay']}"
+    )
+    output = structured_model.invoke(prompt)
+    return {
+        "clarity_feedback": output.feedback,
+        "individual_scores": [output.score],
+    }
+
+
+def final_evaluation(state: UPSCState) -> dict:
+    # Summarized feedback using the 3 individual feedbacks
+    prompt = (
+        "Based on the following feedbacks, create a summarized overall feedback:\n\n"
+        f"Language feedback - {state['language_feedback']}\n\n"
+        f"Depth of analysis feedback - {state['analysis_feedback']}\n\n"
+        f"Clarity of thought feedback - {state['clarity_feedback']}"
+    )
+    overall_feedback = model.invoke(prompt).content
+
+    # Average score across all 3 evaluators
+    avg_score = round(sum(state["individual_scores"]) / len(state["individual_scores"]), 2)
+
+    return {
+        "overall_feedback": overall_feedback,
+        "avg_score": avg_score,
+    }
