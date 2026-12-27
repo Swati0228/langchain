@@ -70,3 +70,17 @@ graph.add_conditional_edges("calculate_discriminant", check_condition)
 graph.add_edge("real_roots", END)
 graph.add_edge("repeated_roots", END)
 graph.add_edge("no_real_roots", END)
+
+# Step 4: Compile the Graph
+workflow = graph.compile()
+
+# Step 5: Execute (Invoke) the Graph for all 3 conditional branches
+test_cases = [
+    {"a": 4, "b": -5, "c": -4},  # d > 0 (real_roots)
+    {"a": 1, "b": -2, "c": 1},   # d == 0 (repeated_roots)
+    {"a": 2, "b": 4, "c": 4},    # d < 0 (no_real_roots)
+]
+
+for case in test_cases:
+    final_state = workflow.invoke(case)
+    print(final_state)
